@@ -1,8 +1,8 @@
 Package: SimpleMapper
 Type: Package
 Title: A Simple Alternative for Mapping Data in R
-Version: 1.1
-Maintainer: Thomas Kelly <tbkelly@alaska.edu>
+Version: 1.2
+Maintainer: Thomas Kelly <tkelly@icyseascolab.io>
 Description: An R package useful for large scale mapping of datasets that do not require
     specific methods or accuracy. This package is designed to be simple and easy to adapt/use
     for your projects and visualization needs.
@@ -15,6 +15,8 @@ Imports:
 Suggests: 
     knitr,
     rmarkdown,
-    pals
+    pals,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 VignetteBuilder: knitr
 Authors@R: c(person(given = "Thomas", family = "Kelly", role = c("aut", "cre"), email = "tbkelly@alaska.edu"), person(given = "Laura", family = "Whitmore", role = "aut", email = "lmwhitmore@alaska.edu"))

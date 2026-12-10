@@ -26,13 +26,23 @@ addPolygon = function(basemap,
                                                         )
   )
   
-  tmp = basemap$projection(lon = lon,
-                           lat = lat,
-                           lon0 = basemap$lon,
-                           lat0 = basemap$lat)
+  prepared = prepare_polygon(lon = lon,
+                             lat = lat,
+                             basemap = basemap)
+  
+  if (length(prepared) == 0) {
+    return(invisible(basemap))
+  }
   
   ## Plot
-  graphics::polygon(tmp$x, tmp$y, col = col, border = border, lty = lty, lwd = lwd, ...)
+  for (i in 1:length(prepared)) {
+    tmp = basemap$projection(lon = prepared[[i]]$longitude,
+                             lat = prepared[[i]]$latitude,
+                             lon0 = basemap$lon,
+                             lat0 = basemap$lat)
+    
+    graphics::polygon(tmp$x, tmp$y, col = col, border = border, lty = lty, lwd = lwd, ...)
+  }
   
   invisible(basemap)
 }

@@ -41,17 +41,33 @@ addCoastline = function(basemap, coastline = NULL, land.col = NA, lons = c(-180,
     message('No coasts selected')
   }
   
-  ## Project coastline (takes a while!)
+  ## Prepare and project coastline (takes a while!)
   projected.coast = lapply(coastline$data,
                            function(x) {
-                             x$longitude = pmin(pmax(x$longitude, lons[1]), lons[2])
-                             x$latitude = pmin(pmax(x$latitude, lats[1]), lats[2])
+                             prepared = prepare_polygon(lon = x$longitude,
+                                                        lat = x$latitude,
+                                                        basemap = basemap)
                              
-                             basemap$projection(lon = x$longitude,
-                                        lat = x$latitude,
-                                        lon0 = basemap$lon,
-                                        lat0 = basemap$lat)
-  })
+                             if (length(prepared) == 0) {
+                               return(NULL)
+                             }
+                             
+                             lapply(prepared,
+                                    function(y) {
+                                      y$longitude = pmin(pmax(y$longitude, lons[1]), lons[2])
+                                      y$latitude = pmin(pmax(y$latitude, lats[1]), lats[2])
+                                      
+                                      basemap$projection(lon = y$longitude,
+                                                         lat = y$latitude,
+                                                         lon0 = basemap$lon,
+                                                         lat0 = basemap$lat)
+                                    })
+                           })
+  projected.coast = unlist(projected.coast, recursive = F)
+  
+  if (length(projected.coast) == 0) {
+    return(invisible(basemap))
+  }
   
   projected.coast = break.polygon(basemap, projected.coast)
   

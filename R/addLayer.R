@@ -125,15 +125,20 @@ addLayer = function(basemap,
   
   ## Would love to find a more efficient way to plot many small rectangles
   if (verbose) { message(' Starting plotting... ', appendLF = F) }
-  for (i in 1:dim(col)[1]) {
-    for (j in 1:dim(col)[2]) {
-      if (!is.na(col[i,j])) {
-        polygon(x = c(xy$x[i,j], xy$x[i,j+1], xy$x[i+1,j+1], xy$x[i+1,j]),
-                y = c(xy$y[i,j], xy$y[i,j+1], xy$y[i+1,j+1], xy$y[i+1,j]),
-                col = col[i,j], border = NA)
+  {
+    a = Sys.time()
+    for (i in 1:dim(col)[1]) {
+      for (j in 1:dim(col)[2]) {
+        if (!is.na(col[i,j])) {
+          polygon(x = c(xy$x[i,j], xy$x[i,j+1], xy$x[i+1,j+1], xy$x[i+1,j]),
+                  y = c(xy$y[i,j], xy$y[i,j+1], xy$y[i+1,j+1], xy$y[i+1,j]),
+                  col = col[i,j], border = NA)
+        }
       }
     }
+    b = Sys.time()
   }
+  
   if (verbose) { message(' complete.') }
   
   ## Extras
